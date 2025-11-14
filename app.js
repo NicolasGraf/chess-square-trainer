@@ -14,6 +14,7 @@ const ranks = ['8', '7', '6', '5', '4', '3', '2', '1'];
 const chessboard = document.getElementById('chessboard');
 const mode1Btn = document.getElementById('mode1-btn');
 const mode2Btn = document.getElementById('mode2-btn');
+const flipBtn = document.getElementById('flip-btn');
 const mode1Prompt = document.getElementById('mode1-prompt');
 const mode2Prompt = document.getElementById('mode2-prompt');
 const targetSquare = document.getElementById('target-square');
@@ -24,6 +25,7 @@ const scoreEl = document.getElementById('score');
 const streakEl = document.getElementById('streak');
 const accuracyEl = document.getElementById('accuracy');
 const newGameBtn = document.getElementById('new-game-btn');
+const boardWrapper = document.querySelector('.board-wrapper');
 
 // Initialize the chess board
 function createBoard() {
@@ -210,9 +212,15 @@ function resetGame() {
     newRound();
 }
 
+// Flip board
+function flipBoard() {
+    boardWrapper.classList.toggle('flipped');
+}
+
 // Event listeners
 mode1Btn.addEventListener('click', switchToMode1);
 mode2Btn.addEventListener('click', switchToMode2);
+flipBtn.addEventListener('click', flipBoard);
 submitBtn.addEventListener('click', handleSubmit);
 newGameBtn.addEventListener('click', resetGame);
 
