@@ -5,6 +5,8 @@ let streak = 0;
 let totalAttempts = 0;
 let correctAttempts = 0;
 let currentTarget = null;
+let isBoardFlipped = false;
+let areCoordinatesVisible = true;
 
 // Chess board setup
 const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
@@ -15,6 +17,7 @@ const chessboard = document.getElementById('chessboard');
 const mode1Btn = document.getElementById('mode1-btn');
 const mode2Btn = document.getElementById('mode2-btn');
 const flipBtn = document.getElementById('flip-btn');
+const toggleCoordsBtn = document.getElementById('toggle-coords-btn');
 const mode1Prompt = document.getElementById('mode1-prompt');
 const mode2Prompt = document.getElementById('mode2-prompt');
 const targetSquare = document.getElementById('target-square');
@@ -26,6 +29,8 @@ const streakEl = document.getElementById('streak');
 const accuracyEl = document.getElementById('accuracy');
 const newGameBtn = document.getElementById('new-game-btn');
 const boardWrapper = document.querySelector('.board-wrapper');
+const ranksContainer = document.querySelector('.ranks');
+const filesContainer = document.querySelector('.files');
 
 // Initialize the chess board
 function createBoard() {
@@ -212,15 +217,49 @@ function resetGame() {
     newRound();
 }
 
+// Update coordinates display
+function updateCoordinates() {
+    const ranksSpans = ranksContainer.querySelectorAll('span');
+    const filesSpans = filesContainer.querySelectorAll('span');
+
+    if (isBoardFlipped) {
+        // Show reversed coordinates
+        ranksSpans.forEach((span, index) => {
+            span.textContent = ranks[7 - index];
+        });
+        filesSpans.forEach((span, index) => {
+            span.textContent = files[7 - index];
+        });
+    } else {
+        // Show normal coordinates
+        ranksSpans.forEach((span, index) => {
+            span.textContent = ranks[index];
+        });
+        filesSpans.forEach((span, index) => {
+            span.textContent = files[index];
+        });
+    }
+}
+
 // Flip board
 function flipBoard() {
+    isBoardFlipped = !isBoardFlipped;
     boardWrapper.classList.toggle('flipped');
+    updateCoordinates();
+}
+
+// Toggle coordinates visibility
+function toggleCoordinates() {
+    areCoordinatesVisible = !areCoordinatesVisible;
+    boardWrapper.classList.toggle('hide-coords');
+    toggleCoordsBtn.textContent = areCoordinatesVisible ? 'Hide Coordinates' : 'Show Coordinates';
 }
 
 // Event listeners
 mode1Btn.addEventListener('click', switchToMode1);
 mode2Btn.addEventListener('click', switchToMode2);
 flipBtn.addEventListener('click', flipBoard);
+toggleCoordsBtn.addEventListener('click', toggleCoordinates);
 submitBtn.addEventListener('click', handleSubmit);
 newGameBtn.addEventListener('click', resetGame);
 

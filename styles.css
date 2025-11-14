@@ -168,15 +168,19 @@ h1 {
     display: flex;
     gap: 10px;
     align-items: flex-start;
-    transition: transform 0.3s ease;
 }
 
-.board-wrapper.flipped {
+.board-wrapper.flipped .chessboard {
     transform: rotate(180deg);
 }
 
 .board-wrapper.flipped .square {
     transform: rotate(180deg);
+}
+
+.board-wrapper.hide-coords .ranks,
+.board-wrapper.hide-coords .files {
+    display: none;
 }
 
 .board-and-files {
@@ -191,6 +195,7 @@ h1 {
     grid-template-rows: repeat(8, 60px);
     border: 3px solid #333;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
 }
 
 .square {
